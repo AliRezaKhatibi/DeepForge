@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - PyPI documentation maintenance
+
+- Clarified official PyPI installation and separated source-development instructions.
+- Replaced stale installation pins and misleading pre-publication statements with current-package instructions.
+- Added automated release-description regression checks.
+
 ## 0.7.1.1.3 - Advanced desktop monitoring
 
 - Added the optional independent native training monitor for local VS Code scripts and notebooks, with six English views, live metrics, stage history, hardware readings and health warnings.
