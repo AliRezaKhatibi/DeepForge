@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased - PyPI documentation maintenance
+## 0.7.1.1.5 - PyPI documentation maintenance
 
 - Clarified official PyPI installation and separated source-development instructions.
 - Replaced stale installation pins and misleading pre-publication statements with current-package instructions.
