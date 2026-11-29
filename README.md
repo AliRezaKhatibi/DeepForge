@@ -6,13 +6,13 @@
   <p>Developed by XVARNA &amp; Bushehr Machine Vision.</p>
 </div>
 
-![Version](https://img.shields.io/badge/version-0.7.1.1.3-12664F) ![Python](https://img.shields.io/badge/python-3.10%2B-12664F) ![License](https://img.shields.io/badge/license-MIT-E0C58F)
+[![PyPI](https://img.shields.io/pypi/v/deepforge-research-toolkit?color=12664F)](https://pypi.org/project/deepforge-research-toolkit/) ![Python](https://img.shields.io/badge/python-3.10%2B-12664F) ![License](https://img.shields.io/badge/license-MIT-E0C58F)
 
 **Inspect · Validate · Evaluate · Reproduce**
 
 DeepForge is a local-first research toolkit for deep learning and computer vision. It brings dataset quality checks, leakage audits, YOLO label validation, experiment diagnostics, classification evaluation, model inspection, and reproducibility reporting into one Python package with a desktop interface and a scriptable command-line API.
 
-DeepForge Studio is an early-stage open-source project for research and development, not a clinically validated product or a certified production service. This documentation targets version 0.7.1.1.3. See [PyPI](https://pypi.org/project/deepforge-research-toolkit/) for available distributions.
+DeepForge Studio is an early-stage open-source project for research and development, not a clinically validated product or a certified production service. The official distribution name is `deepforge-research-toolkit`. [Python Package Index (PyPI)](https://pypi.org/project/deepforge-research-toolkit/) lists published releases and their distribution files; the GitHub repository contains the development source.
 
 ![DeepForge 0.7.1.1.3 advanced desktop training monitor](https://raw.githubusercontent.com/AliRezaKhatibi/DeepForge/main/docs/images/desktop-training.png)
 
@@ -32,7 +32,13 @@ All four interfaces coexist; the research Studio is not replaced by the new moni
 | Legacy live training viewer | Local graphical desktop | `deepforge-live PATH_TO_RUN/live.json` |
 | Command-line / headless analysis | Terminal, CI, server | `deepforge --help` |
 
-**Installed package vs. source checkout.** Use the distribution name `deepforge-research-toolkit`. For an exact-version PyPI install, verify that the documented release is listed on PyPI first. If it is not yet available, clone this repository and install from its root:
+**Install or upgrade from PyPI (recommended).**
+
+```bash
+python -m pip install --upgrade "deepforge-research-toolkit[images,notebook,resources,interactive]"
+```
+
+**Install from a source checkout (for development).** Clone the repository and install from its root:
 
 ```bash
 git clone https://github.com/AliRezaKhatibi/DeepForge.git
@@ -154,7 +160,7 @@ The Windows launch scripts have been inspected but not run on Windows in the rel
 In Colab, install into the active kernel without upgrading its preinstalled IPython:
 
 ```python
-%pip install deepforge-research-toolkit==0.7.1.1.3
+%pip install --upgrade deepforge-research-toolkit
 ```
 
 In VS Code, install the Python and Jupyter extensions, select your Python environment as the notebook kernel, and run `%pip install -e ".[notebook]"` from the repository root in that kernel. Restart the kernel if upgrading an already imported package.
@@ -558,7 +564,7 @@ On Linux with a virtual display, exercise the actual desktop interface using:
 xvfb-run -a python -m pytest -q
 ```
 
-The CI workflow targets Windows and Linux on Python 3.10, 3.13 and 3.14, and includes a separate Linux CPU PyTorch job. Its remote results remain unverified until publication. The release preparation tests, environment and limitations are recorded in [docs/VALIDATION.md](docs/VALIDATION.md).
+The CI workflow targets Windows and Linux on Python 3.10, 3.13 and 3.14, and includes a separate Linux CPU PyTorch job. Consult the [GitHub Actions results](https://github.com/AliRezaKhatibi/DeepForge/actions) for each commit; package publication and CI verification are separate steps. The release preparation tests, environment and limitations are recorded in [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ## Privacy and safe use
 
@@ -641,14 +647,14 @@ identically configured model and dataset; it does not recreate user code.
 
 ## Complete training quickstart: Colab, Kaggle, Jupyter and VS Code
 
-The distribution name is **deepforge-research-toolkit**, while the Python import is **deepforge**. The following examples target release 0.7.1.1.3.
+The distribution name is **deepforge-research-toolkit**, while the Python import is **deepforge**. The following examples use the current package from PyPI.
 
 ### 1. Installation and environment
 
 In Colab or Kaggle, run in a notebook cell (enable Internet in Kaggle for downloads):
 
 ```python
-%pip install "deepforge-research-toolkit[interactive,resources]==0.7.1.1.3"
+%pip install --upgrade "deepforge-research-toolkit[interactive,resources]"
 ```
 
 In Colab only, enable widgets:
@@ -664,7 +670,7 @@ For VS Code or local Jupyter, create an environment in a terminal:
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # Linux/macOS: source .venv/bin/activate
-python -m pip install "deepforge-research-toolkit[interactive,resources]==0.7.1.1.3" ipykernel jupyterlab
+python -m pip install --upgrade "deepforge-research-toolkit[interactive,resources]" ipykernel jupyterlab
 python -m pip install torch torchvision
 python -m ipykernel install --user --name deepforge-demo
 ```
