@@ -13,6 +13,6 @@ Version: 0.3.0. Local validation environment: Linux, Python 3.13.5, Pillow 12.3.
 
 ## Not validated
 
-Windows rendering and setup scripts, macOS rendering, Python 3.10/3.14/3.15 execution, GPU/CUDA performance, GitHub Actions remote runs, large production datasets, clinical use, installer signing, and PyPI release have not been validated. The tools are research utilities, not a clinical or commercial certification. The 5,000-image cap for similarity is intentional; exact duplicate and group audits solve different problems. The comparison test against scikit-learn is a local independent cross-check, not proof for all possible inputs.
+Windows rendering and setup scripts, macOS rendering, Python 3.10/3.14/3.15 execution, GPU/CUDA performance, GitHub Actions remote runs, large production datasets, clinical use and installer signing were outside this historical validation run. Verify package publication separately on the official PyPI release page. The tools are research utilities, not a clinical or commercial certification. The 5,000-image cap for similarity is intentional; exact duplicate and group audits solve different problems. The comparison test against scikit-learn is a local independent cross-check, not proof for all possible inputs.
 
 Run the local suite with `python -m pytest -q` or `xvfb-run -a python -m pytest -q` on Linux. All GUI screenshots in this package show synthetic data only.
