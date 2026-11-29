@@ -21,7 +21,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install build twine
+      - run: python -m pip install build twine packaging
+      - name: Verify unused official PyPI version
+        if: (github.event_name == 'workflow_dispatch' && inputs.target == 'pypi') || (github.event_name == 'pull_request' && (github.head_ref == 'fix/pypi-publication-copy' || startsWith(github.head_ref, 'release/pypi-')))
+        run: python scripts/check-pypi-version.py
       - run: python -m build
       - run: python -m twine check --strict dist/*
       - run: python scripts/check-release-description.py dist/*
