@@ -1,25 +1,23 @@
-# Publishing DeepForge to GitHub
+# Publishing DeepForge
 
-These steps preserve the existing Git history. Extract the source ZIP first. The archive contains a single `DeepForge` directory with source files, not a `.git` directory.
+Use the existing Git history and a reviewed pull request. Do not overwrite existing PyPI distribution files.
 
-From PowerShell, choose a directory outside the extracted archive and clone the existing repository:
+## Release checklist
 
-```powershell
-git clone https://github.com/AliRezaKhatibi/DeepForge.git
-cd DeepForge
-```
+1. Check the actual published versions at https://pypi.org/project/deepforge-research-toolkit/#history and select an unused version higher than the latest published version.
+2. Synchronize the version in `pyproject.toml`, `src/deepforge/__init__.py` and the changelog.
+3. Run the test suite, build the wheel and source distribution, and inspect the packaged description.
+4. Require successful CI and strict Twine validation before merging the release.
+5. In GitHub Actions, run **Package and publish** on main with target `testpypi` if desired, then target `pypi` after approval. Use the configured trusted publisher; never commit credentials.
+6. Verify the actual published version, description and release files on PyPI, and install the exact version in a fresh environment to smoke-test the CLI and import.
+7. Create the matching GitHub release/tag only after verifying the published package.
 
-Copy the contents of the extracted `DeepForge` directory into this clone, including hidden entries such as `.github` and `.gitignore`. Do not copy `.venv`, credentials, personal datasets or caches. Keep the clone's `.git` directory intact. Review the existing LICENSE before replacing it; preserve the correct owner attribution if it differs.
+The README describes installation from the official package index separately from development installation. Do not hard-code a pre-publication statement in the package description. Earlier published metadata is a historical snapshot and cannot be overwritten through README edits.
 
-```powershell
+```bash
 python -m pip install -e ".[dev]"
 python -m pytest -q
-git status --short
-git add --all
-git diff --cached --check
-git diff --cached --stat
-git commit -m "Publish DeepForge Studio v0.3.0 release candidate"
-git push origin main
+python -m pip install build twine
+python -m build
+python -m twine check --strict dist/*
 ```
-
-Inspect the staged files before committing. If the push fails, check the remote and error rather than force-pushing. Review GitHub Actions and resolve any failures before creating a versioned GitHub Release. Use `v0.3.0` as the tag and mark the release as pre-release until platform validation is complete. Publishing to PyPI is separate and requires a package-name availability check, build verification and publisher credentials.
