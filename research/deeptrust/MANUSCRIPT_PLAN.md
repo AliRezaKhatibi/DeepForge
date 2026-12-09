@@ -1,0 +1,8 @@
+# Manuscript and decision gates
+Provisional target Patterns, subject to complete novelty review, sufficient real-world contribution and funding. Working title as in README.
+1. Introduction: distinguish byte duplicates, transformed source exposure, shared group and independent test population. Closest work already quantifies leakage, so avoid novelty by aggregation alone.
+2. Methods: paired fixed test; class- and size-matched replacement, augmentation-matched negative controls, known source IDs, group-level inference. Specify detection thresholds, pair vs sample metrics and candidate verification. Separate development and frozen confirmation.
+3. Results: initial pilot only in report; future tables need real-data audit, detector recall/precision with verified positives and negatives, accuracy/NLL/Brier/ECE differences and uncertainty, dose-response and subgroup analysis. No invented outcomes.
+4. Discussion: false negatives, false alarms, transformation-induced domain shift, public benchmark limitations and provenance.
+5. Artifacts: fixed versions, manifests, per-run predictions and public reproducible code, dataset license checks. No sensitive identifiers or contaminated checkpoints.
+Decision gate before expensive training: test matched transformation controls and independently verify at least two real-domain datasets. If incremental contribution is absent, narrow to a reproducible measurement study or stop. No submission or APC authorization.
