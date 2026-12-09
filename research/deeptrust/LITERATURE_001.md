@@ -1,0 +1,17 @@
+# Preliminary closest-work audit (2026-12-09)
+Search excerpts and bibliographic metadata, not systematic/full-text review. Closest work invalidates a claim that leakage inflation, patient/group splitting, perceptual hashes or fixed-test matched budgets are new.
+- Kapoor & Narayanan, Patterns 2023, https://doi.org/10.1016/j.patter.2023.100804 — taxonomy and reproducibility crisis.
+- Do We Train on Test Data? Purging CIFAR of Near-Duplicates, https://arxiv.org/abs/1902.00423 — ciFAIR and duplicate-related performance.
+- Inflation of test accuracy due to data leakage in deep learning-based classification of OCT images, Scientific Data 2022, https://doi.org/10.1038/s41597-022-01618-6 — image vs volume/patient splits.
+- Effect of data leakage on deep learning accuracy for kidney stone classification on CT (2026), https://doi.org/10.1007/s44584-026-00003-y — matched budget, ten seeds, calibration and multicenter comparison.
+- Building and Validating a Data-Governance Workflow for AI-Based TB Detection (2026), https://pubmed.ncbi.nlm.nih.gov/42888308/ — paired duplicate and patient split factors.
+- Measuring Data Leakage in the Absence of Patient Identifiers (2026), https://pubmed.ncbi.nlm.nih.gov/42955168/ — grouping proxy and six additional releases.
+- Data Leakage and Unverified Provenance in Public Brain Tumor MRI Datasets (2026), https://pubmed.ncbi.nlm.nih.gov/42977830/ — cross-dataset provenance and duplicates.
+- Quantifying Performance Inflation from Same-Lesion Data Leakage in Skin Lesion Classification (2026), https://doi.org/10.3390/app162311866 — common held-out sample, lesion-level split and paired differences.
+- Near-duplicate contamination inflates brain MRI benchmark performance (2026), https://doi.org/10.3389/fmed.2026.1955863 — size-matched training and low-recall proxy.
+- Validation Is Not Enough: Duplicate-Aware Frozen-Feature Benchmark for BRISC (2026), https://www.mdpi.com/2078-2489/17/11/1175 — frozen features and duplicate-aware splits.
+- Effective near-duplicate image detection using perceptual hashing and deep learning (2025), https://doi.org/10.1016/j.ipm.2025.104086 — direct detector comparison precedent.
+- Measuring Duplication, Leakage, and Rendering Dependence in Malware-as-Image Benchmarks, 2026 preprint, https://arxiv.org/abs/2610.39351 — audit ten benchmarks.
+- Duplicate- and Patient-Overlap Leakage in Brain MRI Tumor Classification: A Multi-Model Evaluation, 2026 preprint, https://arxiv.org/abs/2611.28161 — fixed-test sibling exposure and class-matched controls, calibration.
+Candidate gap: quantify joint exposure dose, transformation-specific screening error and metric distortion with matched augmentation controls, frozen test population, verified provenance, independent domains and external evaluation. A method-independent protocol with empirical bounds or practical failure predictors might add value; not established. Do not claim novelty or patient-level independence based on hash similarity.
+Provisional journal: Patterns (SCImago 2025 Q1 Multidisciplinary, https://www.scimagojr.com/journalsearch.php?q=21101028388&tip=sid), cross-disciplinary data science; publication costs and institutional funding need checking before submission. Alternative Machine Learning (2025 SJR Q1 Software, https://www.scimagojr.com/journalsearch.php?q=24775&tip=sid), Data Mining and Knowledge Discovery (2025 SJR Q1 Computer Science Applications, https://www.scimagojr.com/journalsearch.php?q=13579&tip=sid). JCR quartiles not verified. No manuscript submitted.
